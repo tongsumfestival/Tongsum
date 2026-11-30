@@ -1,36 +1,45 @@
+// HAMBURGER NAVIGATION
 
-// MOBILE NAVIGATION
+document.addEventListener("DOMContentLoaded", function () {
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", function () {
+    if (menuToggle && navLinks) {
 
-    navLinks.classList.toggle("active");
+        // OPEN AND CLOSE MENU
+        menuToggle.addEventListener("click", function () {
 
-    const isOpen = navLinks.classList.contains("active");
+            navLinks.classList.toggle("active");
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.textContent = isOpen ? "✕" : "☰";
+            const isOpen = navLinks.classList.contains("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+        // CLOSE MENU AFTER CLICKING A LINK
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.textContent = "☰";
+                menuToggle.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+    }
+
+    // AUTOMATIC COPYRIGHT YEAR
+    const year = document.getElementById("year");
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
 
 });
-
-// CLOSE MENU AFTER CLICKING A LINK
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-
-    link.addEventListener("click", function () {
-
-        navLinks.classList.remove("active");
-
-        menuToggle.textContent = "☰";
-        menuToggle.setAttribute("aria-expanded", "false");
-
-    });
-
-});
-
-// AUTOMATIC COPYRIGHT YEAR
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();

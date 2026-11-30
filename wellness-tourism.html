@@ -16,7 +16,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
     <style>
 
         /* WELLNESS PAGE */
@@ -160,6 +159,70 @@
             line-height: 1.6;
         }
 
+        
+/* PRICING SECTION */
+
+.pricing-section {
+    padding: 70px 20px;
+    background: #f8f6ef;
+}
+
+.pricing-card,
+.package-price-card {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.pricing-card h3,
+.package-price-card h3 {
+    color: #174b38;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 20px;
+}
+
+.price-row,
+.price-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.price-total {
+    margin-top: 10px;
+    color: #174b38;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.package-price-card {
+    background: #123d2d;
+    color: white;
+    text-align: center;
+}
+
+.package-price-card h3 {
+    color: white;
+}
+
+.package-price-card h2 {
+    color: #e5c36b;
+    font-size: 36px;
+    margin: 20px 0;
+}
+
+.package-price-card h2 small {
+    font-size: 15px;
+}
+
+.package-price-card p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
         /* BOOKING */
 
         .booking-section {
@@ -247,7 +310,7 @@
         }
 
     </style>
-
+<script src="script.js"></script>
 </head>
 
 <body>
@@ -258,19 +321,26 @@
 
     <nav class="navbar container">
 
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
         <a href="index.html" class="logo">
             DARAP<span>.</span>
         </a>
 
-        <ul class="nav-links">
+        <ul class="nav-links" id="navLinks">
 
             <li><a href="index.html">HOME</a></li>
 
-            <li><a href="#about">ABOUT</a></li>
+            <li><a href="index.html#about">ABOUT</a></li>
 
             <li><a href="#itinerary">ITINERARY</a></li>
 
             <li><a href="#experience">EXPERIENCE</a></li>
+
+            <li><a href="#pricing">PRICING</a></li>
 
             <li><a href="#booking">CONTACT</a></li>
 
@@ -291,17 +361,17 @@
             DISCOVER THE BEAUTY OF SIKKIM
         </p>
 
-        <h1>DARAP</h1>
+        <h1>DARAP WELLNESS TOURISM</h1>
 
-        <h2>Wellness Tourism Package</h2>
+        <h2>Wellness Package</h2>
 
         <p>
             A 4-day journey through nature, wellness
             and Sikkimese culture.
         </p>
 
-        <a href="#about" class="btn">
-             Wellness Package ↓
+        <a href="#pricing" class="btn">
+            Explore Wellness Package ↓
         </a>
 
     </div>
@@ -581,6 +651,85 @@
                 Enjoy fresh farm-to-table meals
                 and traditional Sikkimese cuisine.
             </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PRICING & PACKAGES SECTION -->
+
+<section class="pricing-section" id="pricing">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">PLAN YOUR EXPERIENCE</p>
+            <h2>Wellness Package & Pricing</h2>
+            <span class="heading-line"></span>
+            <p>Explore our individual wellness experiences
+               and complete package.</p>
+        </div>
+
+        <div class="pricing-card">
+
+            <h3>Individual Activity Rates</h3>
+
+            <div class="price-row">
+                <span>Water Therapy</span>
+                <strong>₹300</strong>
+            </div>
+
+            <div class="price-row">
+                <span>Herbal Garden</span>
+                <strong>₹150</strong>
+            </div>
+
+            <div class="price-row">
+                <span>Foot Soaking</span>
+                <strong>₹200</strong>
+            </div>
+
+            <div class="price-row">
+                <span>Herbal Bath</span>
+                <strong>₹300</strong>
+            </div>
+
+            <div class="price-row">
+                <span>Sikkimese Food</span>
+                <strong>₹400</strong>
+            </div>
+
+            <div class="price-row">
+                <span>Farm to Table</span>
+                <strong>₹500</strong>
+            </div>
+
+            <div class="price-total">
+                <span>Total Individual Value</span>
+                <strong>₹1,850</strong>
+            </div>
+
+        </div>
+
+        <div class="package-price-card">
+
+            <p class="eyebrow">BEST VALUE</p>
+
+            <h3>4-Day Darap Wellness Package</h3>
+
+            <h2>₹1,500 <small>/ person</small></h2>
+
+            <p>
+                Experience the beauty of Darap through
+                nature, wellness, local food and culture.
+            </p>
+
+            <a href="#booking" class="btn">
+                Enquire Now →
+            </a>
 
         </div>
 
